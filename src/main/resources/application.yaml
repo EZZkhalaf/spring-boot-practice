@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: practice
+  datasource:
+    url: jdbc:mysql://localhost:3306/spring_practice
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:  # if you have password set
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ezzeldeenawni@gmail.com
+    password: "iwxn kmvq icin ezrd"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  logging:
+    level:
+      root: DEBUG
+      com.example.practice: DEBUG
+      org.springframework.security: DEBUG
+      org.springframework.web: DEBUG
+
+  # Cache Configuration
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000  # 10 minutes in milliseconds
+      cache-null-values: false
+      key-prefix: "myapp:"
+      use-key-prefix: true
+
+# Optional: Configure Redis specifically
+redis:
+  cache:
+    user-cache-ttl: 300000  # 5 minutes for user cache
+    role-cache-ttl: 600000  # 10 minutes for role cache
+
+
